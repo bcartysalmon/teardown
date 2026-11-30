@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Journey line</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0; background-color: #000000; }
+a{color:#111}a:hover{color:#5e5e5a}
+</style>
+</helmet>
+<div style="width: 1600px; height: 900px; box-sizing: border-box; padding: 64px; background: #ededeb; color: #111111; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 32px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 24px; border-bottom: 6px solid #111111">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 16px; letter-spacing: 0.12em; text-transform: uppercase; color: #5e5e5a">Teardown / Journey</div>
+<h1 style="margin: 0; font-size: 84px; line-height: 0.95; font-weight: 700; letter-spacing: -0.03em">Submit a claim</h1>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase">
+<div style="color: #5e5e5a">[Brand] · [Date captured]</div>
+<div style="display: flex; gap: 28px; align-items: center">
+<div style="display: flex; gap: 10px; align-items: center"><svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="{{goodColor}}" stroke="#111111" stroke-width="2"></circle></svg><span>Works</span></div>
+<div style="display: flex; gap: 10px; align-items: center"><svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="{{avgColor}}" stroke="#111111" stroke-width="2"></circle></svg><span>OK</span></div>
+<div style="display: flex; gap: 10px; align-items: center"><svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="{{badColor}}" stroke="#111111" stroke-width="2"></circle></svg><span>Friction</span></div>
+</div>
+</div>
+</div>
+
+<div style="position: relative; width: 1472px; height: 360px">
+<div style="position: absolute; left: 0; top: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.12em; color: #5e5e5a">↑ WORKS</div>
+<div style="position: absolute; left: 0; bottom: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.12em; color: #5e5e5a">↓ FRICTION</div>
+<svg width="1472" height="360" viewBox="0 0 1472 360" role="img" aria-label="Journey line across seven stages, rising where the experience works and dipping where there is friction" style="position: absolute; left: 0; top: 0; overflow: visible">
+<line x1="0" y1="180" x2="1472" y2="180" stroke="#b5b5b0" stroke-width="2" stroke-dasharray="6 10"></line>
+<path d="{{pathD}}" fill="none" stroke="#111111" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square"></path>
+<circle cx="{{p0.x}}" cy="{{p0.y}}" r="{{p0.r}}" fill="{{p0.fill}}" stroke="{{p0.stroke}}" stroke-width="{{p0.sw}}"></circle>
+<circle cx="{{p1.x}}" cy="{{p1.y}}" r="{{p1.r}}" fill="{{p1.fill}}" stroke="{{p1.stroke}}" stroke-width="{{p1.sw}}"></circle>
+<circle cx="{{p2.x}}" cy="{{p2.y}}" r="{{p2.r}}" fill="{{p2.fill}}" stroke="{{p2.stroke}}" stroke-width="{{p2.sw}}"></circle>
+<circle cx="{{p3.x}}" cy="{{p3.y}}" r="{{p3.r}}" fill="{{p3.fill}}" stroke="{{p3.stroke}}" stroke-width="{{p3.sw}}"></circle>
+<circle cx="{{p4.x}}" cy="{{p4.y}}" r="{{p4.r}}" fill="{{p4.fill}}" stroke="{{p4.stroke}}" stroke-width="{{p4.sw}}"></circle>
+<circle cx="{{p5.x}}" cy="{{p5.y}}" r="{{p5.r}}" fill="{{p5.fill}}" stroke="{{p5.stroke}}" stroke-width="{{p5.sw}}"></circle>
+<circle cx="{{p6.x}}" cy="{{p6.y}}" r="{{p6.r}}" fill="{{p6.fill}}" stroke="{{p6.stroke}}" stroke-width="{{p6.sw}}"></circle>
+</svg>
+</div>
+
+<div style="width: 1472px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; text-align: center">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 0 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5e5e5a">01</span><span style="font-size: 22px; font-weight: 700; line-height: 1.15">Find claims</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 0 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5e5e5a">02</span><span style="font-size: 22px; font-weight: 700; line-height: 1.15">Log in</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 0 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5e5e5a">03</span><span style="font-size: 22px; font-weight: 700; line-height: 1.15">Choose policy</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 0 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5e5e5a">04</span><span style="font-size: 22px; font-weight: 700; line-height: 1.15">Describe incident</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 0 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5e5e5a">05</span><span style="font-size: 22px; font-weight: 700; line-height: 1.15">Upload evidence</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 0 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5e5e5a">06</span><span style="font-size: 22px; font-weight: 700; line-height: 1.15">Review</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 0 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5e5e5a">07</span><span style="font-size: 22px; font-weight: 700; line-height: 1.15">Submit &amp; confirm</span></div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;scores&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;4,2,4,3,1,3,5&quot;,&quot;section&quot;:&quot;Journey&quot;},&quot;lineStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;straight&quot;,&quot;smooth&quot;],&quot;default&quot;:&quot;straight&quot;,&quot;section&quot;:&quot;Journey&quot;},&quot;goodColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#087f5b&quot;,&quot;options&quot;:[&quot;#087f5b&quot;,&quot;#0e7490&quot;,&quot;#2563eb&quot;],&quot;section&quot;:&quot;Colours&quot;},&quot;avgColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#f5a524&quot;,&quot;options&quot;:[&quot;#f5a524&quot;,&quot;#facc15&quot;,&quot;#a3a3a3&quot;],&quot;section&quot;:&quot;Colours&quot;},&quot;badColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#f04438&quot;,&quot;options&quot;:[&quot;#f04438&quot;,&quot;#e11d48&quot;,&quot;#ea580c&quot;],&quot;section&quot;:&quot;Colours&quot;},&quot;$preview&quot;:{&quot;width&quot;:1600,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  renderVals() {
+    var raw = String(this.props.scores ?? '4,2,4,3,1,3,5').split(',');
+    var W = 1472, top = 36, step = 72, col = W / 7;
+    var pts = [];
+    for (var i = 0; i < 7; i++) {
+      var s = parseInt(raw[i], 10);
+      if (isNaN(s)) s = 3;
+      s = Math.max(1, Math.min(5, s));
+      var x = Math.round(col / 2 + i * col);
+      var y = top + (5 - s) * step;
+      var good = this.props.goodColor ?? '#087f5b', avg = this.props.avgColor ?? '#f5a524', bad = this.props.badColor ?? '#f04438';
+      var p = { x: x, y: y, r: 22, fill: good, stroke: '#111111', sw: 4 };
+      if (s === 3) { p.fill = avg; }
+      if (s <= 2) { p.fill = bad; p.r = 24; }
+      pts.push(p);
+    }
+    var d = 'M ' + pts[0].x + ' ' + pts[0].y;
+    var smooth = (this.props.lineStyle ?? 'straight') === 'smooth';
+    for (var j = 1; j < pts.length; j++) {
+      if (smooth) {
+        var a = pts[j - 1], b = pts[j], mx = (a.x + b.x) / 2;
+        d += ' C ' + mx + ' ' + a.y + ' ' + mx + ' ' + b.y + ' ' + b.x + ' ' + b.y;
+      } else {
+        d += ' L ' + pts[j].x + ' ' + pts[j].y;
+      }
+    }
+    return { goodColor: this.props.goodColor ?? '#087f5b', avgColor: this.props.avgColor ?? '#f5a524', badColor: this.props.badColor ?? '#f04438', pathD: d, p0: pts[0], p1: pts[1], p2: pts[2], p3: pts[3], p4: pts[4], p5: pts[5], p6: pts[6] };
+  }
+}
+</script>
+</body>
+</html>

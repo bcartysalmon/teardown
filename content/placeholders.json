@@ -1,0 +1,7 @@
+[
+  { "slug": "cancel-a-policy", "status": "placeholder", "industry": "Insurance", "job": "Cancel a policy", "dek": "How hard is it to leave? We follow the exit from first tap to final confirmation.", "previewScores": [4, 3, 2, 1, 3, 4, 2], "verdict": "careless" },
+  { "slug": "update-my-address", "status": "placeholder", "industry": "Insurance", "job": "Update my address", "dek": "A two-minute job that can change your premium. Does anyone tell you?", "previewScores": [4, 5, 3, 4, 3, 4, 5], "verdict": "considered" },
+  { "slug": "renew-a-passport", "status": "coming-soon", "industry": "Passports", "job": "Renew a passport", "dek": "The form everyone dreads, read as a customer would read it.", "previewScores": [4, 3, 3, 2, 3, 4, 4], "verdict": null },
+  { "slug": "renew-a-licence", "status": "coming-soon", "industry": "Driver licences", "job": "Renew a licence", "dek": "State by state, the same job. Who makes it plain?", "previewScores": [4, 3, 4, 2, 3, 4, 4], "verdict": null },
+  { "slug": "move-house-energy", "status": "coming-soon", "industry": "Energy", "job": "Move house", "dek": "Moving supply to a new address without paying twice.", "previewScores": [4, 2, 3, 3, 2, 3, 4], "verdict": null }
+]
