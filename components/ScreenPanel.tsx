@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Channel, Stage } from "@/content/schema";
+import type { BrandRun, Channel } from "@/content/schema";
 import { useReader } from "./ReaderContext";
 import { DeviceFrame } from "./DeviceFrame";
 import { ScorePill } from "./ScorePill";
@@ -10,14 +10,16 @@ import { pad, scoreColor, scoreLabel } from "@/lib/format";
 const STEP_MS = 1800;
 
 interface Props {
-  stages: Stage[];
+  brands: BrandRun[];
   channels: Channel[];
   urlPath: string;
 }
 
-export function ScreenPanel({ stages, channels, urlPath }: Props) {
-  const { active, setActive, showStage, setPanelOpen, sheetOpen, setSheetOpen } = useReader();
-  const [device, setDevice] = useState<Channel>(channels[0] ?? "app");
+export function ScreenPanel({ brands, channels, urlPath }: Props) {
+  const { active, setActive, showStage, setPanelOpen, sheetOpen, setSheetOpen, brand, setBrand } = useReader();
+  const run = brands[brand];
+  const stages = run.stages;
+  const [device, setDevice] = useState<Channel>(channels[0] ?? "mobile-web");
   const [playing, setPlaying] = useState(false);
   const dragY = useRef<number | null>(null);
 
@@ -59,7 +61,7 @@ export function ScreenPanel({ stages, channels, urlPath }: Props) {
   };
 
   const seg = (on: boolean) =>
-    `label min-h-11 px-[18px] text-[13px] tracking-[0.08em] ${on ? "bg-ink text-ground" : "bg-transparent text-ink hover:bg-paper"}`;
+    `label min-h-11 px-3 text-[13px] tracking-[0.08em] ${on ? "bg-ink text-ground" : "bg-transparent text-ink hover:bg-paper"}`;
 
   return (
     <aside
@@ -85,7 +87,7 @@ export function ScreenPanel({ stages, channels, urlPath }: Props) {
         onPointerUp={onPointerUp}
       >
         <span aria-hidden="true" className="absolute top-1.5 left-1/2 h-1 w-10 -translate-x-1/2 bg-rule-soft" />
-        <span className="font-mono text-[13px] text-muted">{pad(cur.num)}</span>
+        <span className="font-mono text-[13px] text-muted">{run.name} · {pad(cur.num)}</span>
         <strong className="min-w-0 flex-1 truncate text-[16px]">{cur.name}</strong>
         <span aria-hidden="true" className="size-3.5 shrink-0 border-2 border-ink" style={{ background: scoreColor(cur.score) }} />
         <span className="label shrink-0 text-[12px]">{sheetOpen ? "Hide ↓" : "Screens ↑"}</span>
@@ -93,12 +95,25 @@ export function ScreenPanel({ stages, channels, urlPath }: Props) {
 
       <div id="screens-panel-body" className={`flex flex-col gap-5 ${sheetOpen ? "" : "max-lg:hidden"}`}>
         <div className="flex items-center justify-between gap-3">
-          <div role="group" aria-label="Device" className="flex border-2 border-ink">
-            {(["app", "web"] as const).map((d) => (
-              <button key={d} type="button" aria-pressed={device === d} onClick={() => setDevice(d)} className={seg(device === d)}>
-                {d === "app" ? "App" : "Web"}
-              </button>
-            ))}
+          <div className="flex flex-wrap gap-2">
+            {brands.length > 1 && (
+              <div role="group" aria-label="Brand" className="flex flex-wrap border-2 border-ink">
+                {brands.map((b, i) => (
+                  <button key={b.name} type="button" aria-pressed={brand === i} onClick={() => { setPlaying(false); setBrand(i); }} className={seg(brand === i)}>
+                    {b.name}
+                  </button>
+                ))}
+              </div>
+            )}
+            {channels.length > 1 && (
+              <div role="group" aria-label="Device" className="flex border-2 border-ink">
+                {channels.map((d) => (
+                  <button key={d} type="button" aria-pressed={device === d} onClick={() => setDevice(d)} className={seg(device === d)}>
+                    {d === "app" ? "App" : d === "web" ? "Web" : "Mobile"}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
           <button
             type="button"
@@ -113,7 +128,7 @@ export function ScreenPanel({ stages, channels, urlPath }: Props) {
         </div>
 
         <div className="flex justify-center">
-          <DeviceFrame kind={device} stage={cur} screen={screen} urlPath={urlPath} />
+          <DeviceFrame kind={device} stage={cur} screen={screen} urlPath={urlPath} domain={run.domain} />
         </div>
 
         <div className="flex flex-col gap-1.5" aria-live="polite">

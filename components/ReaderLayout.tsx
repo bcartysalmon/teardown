@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import type { Channel, Stage } from "@/content/schema";
+import type { BrandRun, Channel } from "@/content/schema";
 import { useReader } from "./ReaderContext";
 import { ScreenPanel } from "./ScreenPanel";
 
@@ -10,17 +10,17 @@ import { ScreenPanel } from "./ScreenPanel";
  * the viewport becomes the active stage.
  */
 export function ReaderLayout({
-  stages,
+  brands,
   channels,
   urlPath,
   children,
 }: {
-  stages: Stage[];
+  brands: BrandRun[];
   channels: Channel[];
   urlPath: string;
   children: React.ReactNode;
 }) {
-  const { panelOpen, setActive } = useReader();
+  const { panelOpen, setActive, brand } = useReader();
 
   useEffect(() => {
     const blocks = Array.from(document.querySelectorAll<HTMLElement>("[data-stage]"));
@@ -46,14 +46,14 @@ export function ReaderLayout({
     );
     blocks.forEach((b) => io.observe(b));
     return () => io.disconnect();
-  }, [setActive]);
+  }, [setActive, brand]);
 
   return (
     <div className="mx-auto flex max-w-[1440px] items-start gap-10 px-4 pt-10 pb-20 sm:px-8 max-lg:pb-32">
       <main id="content" className="mx-auto flex min-w-0 max-w-[860px] flex-[999_1_560px] flex-col gap-14">
         {children}
       </main>
-      {panelOpen && <ScreenPanel stages={stages} channels={channels} urlPath={urlPath} />}
+      {panelOpen && <ScreenPanel brands={brands} channels={channels} urlPath={urlPath} />}
     </div>
   );
 }

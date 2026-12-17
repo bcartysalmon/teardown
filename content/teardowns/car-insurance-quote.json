@@ -1,0 +1,461 @@
+{
+  "slug": "car-insurance-quote",
+  "status": "published",
+  "industry": "Insurance",
+  "product": "Car",
+  "job": "Get a car insurance quote",
+  "dek": "Three insurers, one Corolla. Two give you a price. One gives you a phone call.",
+  "capturedOn": "2026-12-15",
+  "channels": [
+    "mobile-web"
+  ],
+  "intro": "Getting a price is the first thing anyone does with a car insurer, and the moment they decide whether to keep going. We asked three insurers for a comprehensive quote on the same 2020 Toyota Corolla, from the home page to the price.",
+  "verdict": {
+    "headline": "Budget Direct gives you a price. Youi gives you a phone call.",
+    "body": "RACV is fastest to a number but hides your car behind model codes. Budget Direct asks the most personal questions but lets you leave with a price and no phone number. Youi asks about 35 questions, makes you verify your mobile, and never shows a price."
+  },
+  "brands": [
+    {
+      "name": "RACV",
+      "domain": "racv.com.au",
+      "figures": [
+        {
+          "label": "Time to price",
+          "value": "3 min 14 sec",
+          "flag": false
+        },
+        {
+          "label": "Questions before price",
+          "value": "About 20",
+          "flag": false
+        },
+        {
+          "label": "Mobile number required",
+          "value": "No",
+          "flag": false
+        }
+      ],
+      "stages": [
+        {
+          "num": 1,
+          "name": "Find",
+          "score": 3,
+          "happens": "The home page leads with home insurance. Car is a scroll and two taps away.",
+          "friction": "Car insurance isn't on the first screen.",
+          "fix": "Put \"Car quote\" on the first screen.",
+          "screens": [
+            {
+              "channel": "mobile-web",
+              "src": "/screens/car-insurance-quote/racv-1.jpg",
+              "alt": "RACV mobile site, find stage"
+            }
+          ]
+        },
+        {
+          "num": 2,
+          "name": "Your car",
+          "score": 2,
+          "happens": "Year, make, model and body, then 11 near-identical variant lines.",
+          "friction": "\"MZEA12 ASCSPORTRR FUEL INJECTION (MECH & ELEC) 2.0CC\" means nothing to an owner.",
+          "fix": "Show \"Ascent Sport, 2.0L petrol, auto\".",
+          "screens": [
+            {
+              "channel": "mobile-web",
+              "src": "/screens/car-insurance-quote/racv-2.jpg",
+              "alt": "RACV mobile site, your car stage"
+            }
+          ]
+        },
+        {
+          "num": 3,
+          "name": "About you",
+          "score": 3,
+          "happens": "Member check, gender, age, licence age, claims and extra drivers.",
+          "friction": "Short and familiar. Nothing explains why gender is needed.",
+          "fix": "Say why each personal question matters.",
+          "screens": [
+            {
+              "channel": "mobile-web",
+              "src": "/screens/car-insurance-quote/racv-3.jpg",
+              "alt": "RACV mobile site, about you stage"
+            }
+          ]
+        },
+        {
+          "num": 4,
+          "name": "Before price",
+          "score": 3,
+          "happens": "A 13-second \"please wait\" screen.",
+          "friction": "A long blank wait with no sign of progress.",
+          "fix": "Show what's happening, or get faster.",
+          "screens": [
+            {
+              "channel": "mobile-web",
+              "src": "/screens/car-insurance-quote/racv-4.jpg",
+              "alt": "RACV mobile site, before price stage"
+            }
+          ]
+        },
+        {
+          "num": 5,
+          "name": "Price",
+          "score": 4,
+          "happens": "Two tiers side by side: Comprehensive and Complete Care.",
+          "friction": "The heading says \"Quote Estimate\". Excesses for young drivers appear for a 45-year-old.",
+          "fix": "Drop \"Estimate\". Only show excesses that apply.",
+          "screens": [
+            {
+              "channel": "mobile-web",
+              "src": "/screens/car-insurance-quote/racv-5.jpg",
+              "alt": "RACV mobile site, price stage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Budget Direct",
+      "domain": "budgetdirect.com.au",
+      "figures": [
+        {
+          "label": "Time to price",
+          "value": "5 min 15 sec",
+          "flag": false
+        },
+        {
+          "label": "Questions before price",
+          "value": "About 30",
+          "flag": false
+        },
+        {
+          "label": "Mobile number required",
+          "value": "No",
+          "flag": false
+        }
+      ],
+      "stages": [
+        {
+          "num": 1,
+          "name": "Find",
+          "score": 3,
+          "happens": "A product picker, then a duty-of-disclosure page to agree to.",
+          "friction": "It promises \"You're 2 minutes from your quote\". It took over 5.",
+          "fix": "Make the promise true, or drop it.",
+          "screens": [
+            {
+              "channel": "mobile-web",
+              "src": "/screens/car-insurance-quote/bd-1.jpg",
+              "alt": "Budget Direct mobile site, find stage"
+            }
+          ]
+        },
+        {
+          "num": 2,
+          "name": "Your car",
+          "score": 3,
+          "happens": "Address, make with logos, an \"Is this your car?\" check, colour, options, cover level, km.",
+          "friction": "Variants still carry \"1420Kgs 125Kw\". Colour and factory options slow you down.",
+          "fix": "Keep the confirm card, lose the codes.",
+          "screens": [
+            {
+              "channel": "mobile-web",
+              "src": "/screens/car-insurance-quote/bd-2.jpg",
+              "alt": "Budget Direct mobile site, your car stage"
+            }
+          ]
+        },
+        {
+          "num": 3,
+          "name": "About you",
+          "score": 2,
+          "happens": "Insurance history, claims, home ownership, household drivers, age restriction.",
+          "friction": "\"Do you or your spouse own a home?\" feels intrusive on a car quote.",
+          "fix": "Move it after the price as \"improve your price\".",
+          "screens": [
+            {
+              "channel": "mobile-web",
+              "src": "/screens/car-insurance-quote/bd-3.jpg",
+              "alt": "Budget Direct mobile site, about you stage"
+            }
+          ]
+        },
+        {
+          "num": 4,
+          "name": "Before price",
+          "score": 5,
+          "happens": "Email is optional and no mobile is asked for. The price loads in seconds.",
+          "friction": "Nothing worth flagging.",
+          "fix": "Keep it.",
+          "screens": [
+            {
+              "channel": "mobile-web",
+              "src": "/screens/car-insurance-quote/bd-4.jpg",
+              "alt": "Budget Direct mobile site, before price stage"
+            }
+          ]
+        },
+        {
+          "num": 5,
+          "name": "Price",
+          "score": 5,
+          "happens": "One clear price with yearly, monthly and fortnightly tabs. Save, email or ask for a call.",
+          "friction": "Paying monthly costs more, and the page doesn't say how much.",
+          "fix": "Spell out what paying yearly saves.",
+          "screens": [
+            {
+              "channel": "mobile-web",
+              "src": "/screens/car-insurance-quote/bd-5.jpg",
+              "alt": "Budget Direct mobile site, price stage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Youi",
+      "domain": "youi.com.au",
+      "figures": [
+        {
+          "label": "Time to price",
+          "value": "No price",
+          "flag": true
+        },
+        {
+          "label": "Questions before price",
+          "value": "About 35",
+          "flag": false
+        },
+        {
+          "label": "Mobile number required",
+          "value": "Yes, plus a PIN",
+          "flag": true
+        }
+      ],
+      "stages": [
+        {
+          "num": 1,
+          "name": "Find",
+          "score": 3,
+          "happens": "A product picker, then an information page with \"scroll to continue\".",
+          "friction": "The phone call is flagged in a side panel most people will skip.",
+          "fix": "Say \"We'll call you with your price\" as a heading.",
+          "screens": [
+            {
+              "channel": "mobile-web",
+              "src": "/screens/car-insurance-quote/youi-1.jpg",
+              "alt": "Youi mobile site, find stage"
+            }
+          ]
+        },
+        {
+          "num": 2,
+          "name": "Your car",
+          "score": 4,
+          "happens": "One question per screen. Variants in plain English. Km turned into km a week.",
+          "friction": "Asks the car's colour.",
+          "fix": "Keep the plain names. Drop colour until after the price.",
+          "screens": [
+            {
+              "channel": "mobile-web",
+              "src": "/screens/car-insurance-quote/youi-2.jpg",
+              "alt": "Youi mobile site, your car stage"
+            }
+          ]
+        },
+        {
+          "num": 3,
+          "name": "About you",
+          "score": 2,
+          "happens": "Name, birth date, licence, demerits, phone use while driving, employment, industry.",
+          "friction": "Phone-use and industry questions with no reason given.",
+          "fix": "Explain why, or move them after the price.",
+          "screens": [
+            {
+              "channel": "mobile-web",
+              "src": "/screens/car-insurance-quote/youi-3.jpg",
+              "alt": "Youi mobile site, about you stage"
+            }
+          ]
+        },
+        {
+          "num": 4,
+          "name": "Before price",
+          "score": 1,
+          "happens": "An \"optional\" mobile becomes required, then a PIN that also means agreeing to a call.",
+          "friction": "The only way forward is agreeing to be called.",
+          "fix": "Make the call a choice, not the gate.",
+          "screens": [
+            {
+              "channel": "mobile-web",
+              "src": "/screens/car-insurance-quote/youi-4.jpg",
+              "alt": "Youi mobile site, before price stage"
+            }
+          ]
+        },
+        {
+          "num": 5,
+          "name": "Price",
+          "score": 1,
+          "happens": "\"Real people. Real service.\" with ratings and awards. Then a call to your mobile.",
+          "friction": "No price, after 7 minutes.",
+          "fix": "Show an indicative price on screen.",
+          "screens": [
+            {
+              "channel": "mobile-web",
+              "src": "/screens/car-insurance-quote/youi-5.jpg",
+              "alt": "Youi mobile site, price stage"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "topFixes": [
+    {
+      "title": "Show a price before any call",
+      "detail": "Offer the specialist as a choice after the number, not instead of it.",
+      "stage": 5,
+      "brand": "Youi",
+      "impact": "high",
+      "effort": "medium",
+      "doneBetterBy": "RACV, Budget Direct"
+    },
+    {
+      "title": "Name cars the way owners do",
+      "detail": "\"Ascent Sport, 2.0L petrol, auto\", not \"MZEA12 ASCSPORTRR\".",
+      "stage": 2,
+      "brand": "RACV, Budget Direct",
+      "impact": "high",
+      "effort": "low",
+      "doneBetterBy": "Youi"
+    },
+    {
+      "title": "Ask personal questions after the price",
+      "detail": "Home ownership and household drivers as \"improve your price\".",
+      "stage": 3,
+      "brand": "Budget Direct",
+      "impact": "medium",
+      "effort": "low",
+      "doneBetterBy": "RACV"
+    }
+  ],
+  "comparisons": [
+    {
+      "title": "Same question, three answers",
+      "intro": "Which Corolla is yours? Only Youi answers in words an owner would recognise.",
+      "items": [
+        {
+          "brand": "RACV",
+          "src": "/screens/car-insurance-quote/racv-2.jpg",
+          "alt": "RACV car variant list showing model codes",
+          "caption": "11 lines of model codes and engine specs."
+        },
+        {
+          "brand": "Budget Direct",
+          "src": "/screens/car-insurance-quote/bd-2.jpg",
+          "alt": "Budget Direct car variant cards",
+          "caption": "Plain name first, then weights and kilowatts."
+        },
+        {
+          "brand": "Youi",
+          "src": "/screens/car-insurance-quote/youi-2.jpg",
+          "alt": "Youi car variant dropdown in plain names",
+          "caption": "\"Ascent Sport - 5 dr - FWD\". Readable."
+        }
+      ]
+    },
+    {
+      "title": "The price moment",
+      "intro": "Two of three show a price. One shows a stock photo of a call centre.",
+      "items": [
+        {
+          "brand": "RACV",
+          "src": "/screens/car-insurance-quote/racv-5.jpg",
+          "alt": "RACV quote page with two cover tiers, prices blurred",
+          "caption": "3:14. A price for each of two tiers, side by side."
+        },
+        {
+          "brand": "Budget Direct",
+          "src": "/screens/car-insurance-quote/bd-5.jpg",
+          "alt": "Budget Direct quote page, price blurred",
+          "caption": "5:15. One price, with yearly, monthly and fortnightly tabs."
+        },
+        {
+          "brand": "Youi",
+          "src": "/screens/car-insurance-quote/youi-5.jpg",
+          "alt": "Youi page saying a specialist will call",
+          "caption": "7:07. \"We'll call shortly.\" No price."
+        }
+      ]
+    }
+  ],
+  "opportunities": [
+    {
+      "title": "Show an indicative price before any call",
+      "detail": "",
+      "stage": 5,
+      "brand": "Youi",
+      "impact": "high",
+      "effort": "medium",
+      "doneBetterBy": "RACV, Budget Direct"
+    },
+    {
+      "title": "Plain-English car variants",
+      "detail": "",
+      "stage": 2,
+      "brand": "RACV",
+      "impact": "high",
+      "effort": "low",
+      "doneBetterBy": "Youi"
+    },
+    {
+      "title": "Move home ownership and household drivers after the price",
+      "detail": "",
+      "stage": 3,
+      "brand": "Budget Direct",
+      "impact": "medium",
+      "effort": "low",
+      "doneBetterBy": "RACV"
+    },
+    {
+      "title": "Keep the time promise honest",
+      "detail": "",
+      "stage": 1,
+      "brand": "Budget Direct",
+      "impact": "medium",
+      "effort": "low",
+      "doneBetterBy": null
+    },
+    {
+      "title": "Say what paying monthly costs",
+      "detail": "",
+      "stage": 5,
+      "brand": "Budget Direct, RACV",
+      "impact": "medium",
+      "effort": "low",
+      "doneBetterBy": null
+    },
+    {
+      "title": "Only show excesses that apply to this driver",
+      "detail": "",
+      "stage": 5,
+      "brand": "RACV",
+      "impact": "medium",
+      "effort": "medium",
+      "doneBetterBy": null
+    }
+  ],
+  "taste": {
+    "brand": "Youi",
+    "verdict": "considered",
+    "moment": "\"Roughly, how many km's will you drive per year?\" answered with \"That works out to around 193–288km in a typical week.\"",
+    "gotRight": "One question per screen, big answer cards and car names in plain English. The best-crafted screens of the three.",
+    "gaveItAway": "All that craft leads to \"We'll call shortly\" instead of a price.",
+    "fixInOneLine": "\"Here's your price. Want a specialist to check it?\""
+  },
+  "method": "Chrome device mode at 390 × 844, logged out, each brand's mobile site from its home page to the first price, captured 15 Dec 2026. Same car each time (2020 Toyota Corolla Ascent Sport, comprehensive cover, Glen Iris VIC). Driver details varied slightly between runs, so question counts are approximate. Prices are hidden because they depend on the details entered. Nothing was bought.",
+  "access": {
+    "journey": "free",
+    "opportunities": "free"
+  }
+}

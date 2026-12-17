@@ -13,6 +13,8 @@ interface ReaderState {
   sheetOpen: boolean;
   setSheetOpen: (open: boolean) => void;
   count: number;
+  brand: number;
+  setBrand: (b: number) => void;
 }
 
 const Ctx = createContext<ReaderState | null>(null);
@@ -21,6 +23,7 @@ export function ReaderProvider({ count, children }: { count: number; children: R
   const [active, setActiveRaw] = useState(0);
   const [panelOpen, setPanelOpen] = useState(true);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [brand, setBrand] = useState(0);
 
   const setActive = useCallback((i: number) => setActiveRaw(((i % count) + count) % count), [count]);
   const showStage = useCallback(
@@ -33,8 +36,8 @@ export function ReaderProvider({ count, children }: { count: number; children: R
   );
 
   const value = useMemo(
-    () => ({ active, setActive, showStage, panelOpen, setPanelOpen, sheetOpen, setSheetOpen, count }),
-    [active, setActive, showStage, panelOpen, sheetOpen, count],
+    () => ({ active, setActive, showStage, panelOpen, setPanelOpen, sheetOpen, setSheetOpen, count, brand, setBrand }),
+    [active, setActive, showStage, panelOpen, sheetOpen, count, brand],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

@@ -13,7 +13,7 @@ import type {
 
 const score = z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)]);
 const level = z.enum(["low", "medium", "high"]);
-const channel = z.enum(["app", "web"]);
+const channel = z.enum(["app", "web", "mobile-web"]);
 const access = z.enum(["free", "subscriber"]);
 const verdict = z.enum(["considered", "generic", "careless"]);
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}/, "capturedOn must be an ISO date");
@@ -38,17 +38,34 @@ const fix = z.object({
   title: z.string().min(1),
   detail: z.string(),
   stage: z.number().int().min(1).max(7),
+  brand: z.string().nullable(),
   impact: level,
   effort: level,
   doneBetterBy: z.string().nullable(),
 }).strict();
 
 const taste = z.object({
+  brand: z.string().min(1),
   verdict,
   moment: z.string().min(1),
   gotRight: z.string().min(1),
   gaveItAway: z.string().min(1),
   fixInOneLine: z.string().min(1),
+}).strict();
+
+const figure = z.object({ label: z.string().min(1), value: z.string().min(1), flag: z.boolean() }).strict();
+
+const brandRun = z.object({
+  name: z.string().min(1),
+  domain: z.string().min(1),
+  figures: z.array(figure),
+  stages: z.array(stage).min(1).max(7),
+}).strict();
+
+const comparison = z.object({
+  title: z.string().min(1),
+  intro: z.string().min(1),
+  items: z.array(z.object({ brand: z.string().min(1), src: z.string().min(1), alt: z.string().min(1), caption: z.string().min(1) }).strict()).min(2),
 }).strict();
 
 const teardownSchema = z.object({
@@ -58,23 +75,36 @@ const teardownSchema = z.object({
   product: z.string().min(1),
   job: z.string().min(1),
   dek: z.string().min(1),
-  brands: z.array(z.string().min(1)).min(1),
   capturedOn: isoDate.nullable(),
   channels: z.array(channel).min(1),
   intro: z.string().min(1),
+  verdict: z.object({ headline: z.string().min(1), body: z.string().min(1) }).strict(),
+  brands: z.array(brandRun).min(1),
   topFixes: z.tuple([fix, fix, fix]),
-  stages: z.array(stage).min(1).max(7),
+  comparisons: z.array(comparison),
   opportunities: z.array(fix),
   taste,
   method: z.string().min(1),
   access: z.object({ journey: access, opportunities: access }).strict(),
 }).strict().superRefine((t, ctx) => {
-  t.stages.forEach((s, i) => {
-    if (s.num !== i + 1) ctx.addIssue({ code: "custom", path: ["stages", i, "num"], message: `expected stage ${i + 1}` });
+  const names = t.brands.map((b) => b.name);
+  const first = t.brands[0];
+  t.brands.forEach((b, bi) => {
+    b.stages.forEach((s, i) => {
+      if (s.num !== i + 1) ctx.addIssue({ code: "custom", path: ["brands", bi, "stages", i, "num"], message: `expected stage ${i + 1}` });
+      if (s.name !== first.stages[i]?.name) ctx.addIssue({ code: "custom", path: ["brands", bi, "stages", i, "name"], message: `stage names must match across brands ("${first.stages[i]?.name}")` });
+    });
+    if (b.stages.length !== first.stages.length) ctx.addIssue({ code: "custom", path: ["brands", bi, "stages"], message: "every brand needs the same number of stages" });
+    if (b.figures.map((f) => f.label).join("|") !== first.figures.map((f) => f.label).join("|")) ctx.addIssue({ code: "custom", path: ["brands", bi, "figures"], message: "figure labels must match across brands" });
   });
+  const stageCount = first.stages.length;
   [...t.topFixes, ...t.opportunities].forEach((f) => {
-    if (f.stage > t.stages.length) ctx.addIssue({ code: "custom", path: ["topFixes"], message: `fix "${f.title}" points at missing stage ${f.stage}` });
+    if (f.stage > stageCount) ctx.addIssue({ code: "custom", path: ["topFixes"], message: `fix "${f.title}" points at missing stage ${f.stage}` });
   });
+  if (!names.includes(t.taste.brand)) ctx.addIssue({ code: "custom", path: ["taste", "brand"], message: `unknown brand "${t.taste.brand}"` });
+  t.comparisons.forEach((c, ci) => c.items.forEach((it, ii) => {
+    if (!names.includes(it.brand)) ctx.addIssue({ code: "custom", path: ["comparisons", ci, "items", ii, "brand"], message: `unknown brand "${it.brand}"` });
+  }));
 });
 
 const cardSchema = z.object({
@@ -83,8 +113,6 @@ const cardSchema = z.object({
   industry: z.string().min(1),
   job: z.string().min(1),
   dek: z.string().min(1),
-  previewScores: z.array(score).length(7),
-  verdict: verdict.nullable(),
 }).strict();
 
 // Compile-time drift check between zod and content/schema.ts.
@@ -157,7 +185,8 @@ export interface CardView {
   industry: string;
   job: string;
   dek: string;
-  scores: Score[];
+  /** One row of stage scores per brand; empty for upcoming cards. */
+  rows: { brand: string; scores: Score[] }[];
   verdict: Teardown["taste"]["verdict"] | null;
   brands: string[] | null;
   capturedOn: string | null;
@@ -171,9 +200,9 @@ export function getCards(): CardView[] {
     industry: t.industry,
     job: t.job,
     dek: t.dek,
-    scores: t.stages.map((s) => s.score),
+    rows: t.brands.map((b) => ({ brand: b.name, scores: b.stages.map((s) => s.score) })),
     verdict: t.taste.verdict,
-    brands: t.brands,
+    brands: t.brands.map((b) => b.name),
     capturedOn: t.capturedOn,
   }));
   const rest: CardView[] = getPlaceholders().map((c) => ({
@@ -183,8 +212,8 @@ export function getCards(): CardView[] {
     industry: c.industry,
     job: c.job,
     dek: c.dek,
-    scores: c.previewScores,
-    verdict: c.verdict,
+    rows: [],
+    verdict: null,
     brands: null,
     capturedOn: null,
   }));

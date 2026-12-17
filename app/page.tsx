@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { FeaturedTeardown } from "@/components/FeaturedTeardown";
 import { TeardownGrid } from "@/components/TeardownCard";
 import { getCards, getPublishedTeardowns } from "@/lib/content";
+import { REVIEW_MAILTO } from "@/lib/site";
 
 const H2 = "m-0 border-b-[6px] border-ink pb-4 font-display text-[36px] font-bold tracking-[-0.02em] sm:text-[44px]";
 
@@ -31,8 +32,8 @@ export default function Home() {
             Let&apos;s tear them down!
           </h1>
           <p className="m-0 max-w-[720px] text-[19px] leading-normal sm:text-[22px]">
-            We use a systematic process to analyse an app or website, assessing the user experience (UX), workflows, and
-            strategy to see how it performs.
+            One everyday job. Three brands. Every screen scored, and every problem paired with a fix. Plain English, no
+            feature checklists.
           </p>
           <div className="flex flex-wrap gap-4">
             {latest && (
@@ -40,9 +41,9 @@ export default function Home() {
                 Read the latest teardown
               </Link>
             )}
-            <Link href="#subscribe" className="btn-line border-[3px] border-ink px-6 py-[13px] text-[14px]">
-              See what subscribers get
-            </Link>
+            <a href={REVIEW_MAILTO} className="btn-line border-[3px] border-ink px-6 py-[13px] text-[14px]">
+              Get your journey reviewed
+            </a>
           </div>
         </section>
 
@@ -99,9 +100,35 @@ export default function Home() {
           </ul>
         </section>
 
-        <section id="subscribe" aria-labelledby="sub-h" className="on-ink grid scroll-mt-6 bg-ink text-ground lg:grid-cols-[1.15fr_1fr]">
+        <section id="about" aria-labelledby="about-h" className="flex scroll-mt-6 flex-col gap-8">
+          <h2 id="about-h" className={H2}>
+            Who&apos;s behind it
+          </h2>
+          <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
+            <div className="flex flex-col gap-4 text-[18px] leading-[1.55]">
+              <p className="m-0">
+                I&apos;m Brett Carty-Salmon, a Melbourne-based service designer and product manager. I&apos;ve spent my career
+                in banking, proptech and compliance tech, designing journeys and leading the teams that build them.
+              </p>
+              <p className="m-0">
+                Teardown is independent. I test each journey as a customer would, on my own device, and score what&apos;s on
+                screen against one rule: plain English or it&apos;s broken.
+              </p>
+            </div>
+            <ul className="m-0 flex list-none flex-col gap-0 border-[3px] border-ink p-0">
+              {["Service design", "Product management", "UX and journey reviews"].map((x, i) => (
+                <li key={x} className={`flex items-center gap-4 p-5 text-[17px] ${i ? "border-t-[3px] border-ink" : ""}`}>
+                  <span className="font-mono text-[14px] text-muted">{String(i + 1).padStart(2, "0")}</span>
+                  <strong className="font-display text-[22px]">{x}</strong>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="review" aria-labelledby="rev-h" className="on-ink grid scroll-mt-6 bg-ink text-ground lg:grid-cols-[1.15fr_1fr]">
           <div className="flex flex-col gap-5 p-8 sm:p-12">
-            <h2 id="sub-h" className="m-0 font-display text-[40px] font-bold leading-[0.95] tracking-[-0.03em] sm:text-[56px]">
+            <h2 id="rev-h" className="m-0 font-display text-[40px] font-bold leading-[0.95] tracking-[-0.03em] sm:text-[56px]">
               They tell you what launched. We tell you if it works.
             </h2>
             <p className="m-0 max-w-[520px] text-[18px] leading-[1.55] text-on-ink">
@@ -109,19 +136,16 @@ export default function Home() {
             </p>
           </div>
           <div className="flex flex-col gap-4 border-ground p-8 max-lg:border-t-[3px] sm:p-12 lg:border-l-[3px]">
-            <h3 className="label m-0 text-[13px] font-normal text-on-ink">Free</h3>
+            <h3 className="label m-0 text-[13px] font-normal text-on-ink">Get your journey torn down</h3>
             <p className="m-0 text-[17px] leading-normal">
-              Journey line, top three fixes and the taste critique for every teardown.
-            </p>
-            <h3 className="label m-0 mt-2 text-[13px] font-normal text-on-ink">Subscribers · [PRICE]</h3>
-            <p className="m-0 text-[17px] leading-normal">
-              Every stage and screen, ranked opportunities, who does it better, and alerts when a journey changes.
+              Your journey against two or three competitors, scored stage by stage, with the screens and a ranked list of
+              fixes.
             </p>
             <a
-              href="#"
+              href={REVIEW_MAILTO}
               className="label mt-3 inline-flex min-h-11 items-center self-start bg-ground px-6 py-4 text-[14px] tracking-[0.08em] text-ink no-underline hover:bg-paper hover:text-ink"
             >
-              Subscribe
+              Ask for a review
             </a>
           </div>
         </section>

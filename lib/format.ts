@@ -13,7 +13,7 @@ export const scoreLabel = (s: Score) => `${RATING_LABEL[ratingFor(s)]} · ${s}/5
 export const pad = (n: number) => String(n).padStart(2, "0");
 export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 export const levelLabel = (l: Level) => cap(l);
-export const channelLabel = (c: Channel) => (c === "app" ? "App" : "Web");
+export const channelLabel = (c: Channel) => (c === "app" ? "App" : c === "web" ? "Web" : "Mobile web");
 
 export function dateLabel(iso: string | null): string {
   if (!iso) return "[date]";

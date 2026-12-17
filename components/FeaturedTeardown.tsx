@@ -21,12 +21,12 @@ export function FeaturedTeardown({ t }: { t: Teardown }) {
         </h2>
         <p className="m-0 max-w-[520px] text-[19px] leading-normal">{t.dek}</p>
         <div className="flex flex-wrap gap-x-6 gap-y-3 font-mono text-[13px] text-muted">
-          <span>{t.brands.join(" · ")}</span>
+          <span>{t.brands.map((b) => b.name).join(" · ")}</span>
           <span>{capturedLabel(t.capturedOn)}</span>
         </div>
       </div>
       <div className="flex min-w-0 flex-col justify-center gap-4 border-t-4 border-ink bg-ground p-6 lg:border-t-0 lg:border-l-4 sm:p-10">
-        <JourneyLine scores={t.stages.map((s) => s.score)} names={t.stages.map((s) => s.name)} title={`Journey line for ${t.job.toLowerCase()}`} />
+        <JourneyLine series={t.brands.map((b) => ({ name: b.name, scores: b.stages.map((s) => s.score) }))} names={t.brands[0].stages.map((s) => s.name)} title={`Journey line for ${t.job.toLowerCase()}`} />
         <div className="label text-[13px]">Read the teardown →</div>
       </div>
     </Link>

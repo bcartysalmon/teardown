@@ -6,6 +6,7 @@ interface Props {
   stage: Stage;
   screen: Screen | undefined;
   urlPath: string;
+  domain: string;
 }
 
 function Shot({ screen, fallback }: { screen: Screen | undefined; fallback: string }) {
@@ -20,11 +21,11 @@ function Shot({ screen, fallback }: { screen: Screen | undefined; fallback: stri
   );
 }
 
-export function DeviceFrame({ kind, stage, screen, urlPath }: Props) {
+export function DeviceFrame({ kind, stage, screen, urlPath, domain }: Props) {
   const n = pad(stage.num);
   const real = Boolean(screen?.src);
 
-  if (kind === "app") {
+  if (kind === "app" || kind === "mobile-web") {
     return (
       <div className="flex h-[540px] w-[270px] shrink-0 flex-col gap-3.5 overflow-hidden rounded-[36px] border-[10px] border-ink bg-paper max-lg:h-[min(540px,42vh)] max-lg:w-[min(270px,21vh)] max-lg:rounded-[28px] max-lg:border-8" style={{ padding: real ? 0 : "36px 18px 18px" }}>
         {real ? (
@@ -49,7 +50,7 @@ export function DeviceFrame({ kind, stage, screen, urlPath }: Props) {
         <span aria-hidden="true" className="size-2.5 rounded-full bg-ink" />
         <span aria-hidden="true" className="size-2.5 rounded-full bg-rule-soft" />
         <span className="ml-2 min-w-0 flex-1 truncate bg-ground px-2.5 py-1.5 font-mono text-[11px] text-muted">
-          [brand].com.au/{urlPath}
+          {domain}/{urlPath}
         </span>
       </div>
       <div className="flex h-[300px] flex-col gap-3 p-5 max-lg:h-[min(300px,32vh)]" style={{ padding: real ? 0 : undefined }}>

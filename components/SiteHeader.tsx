@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { REVIEW_MAILTO } from "@/lib/site";
 
 const NAV = [
   { href: "/#latest", label: "Teardowns" },
-  { href: "/#industries", label: "Industries" },
   { href: "/#how", label: "How we judge" },
+  { href: "/#about", label: "About" },
 ];
 
 export function SiteHeader() {
@@ -18,9 +19,9 @@ export function SiteHeader() {
             {n.label}
           </Link>
         ))}
-        <Link href="/#subscribe" className="btn-ink px-[18px] py-3 text-[14px]">
-          Subscribe
-        </Link>
+        <a href={REVIEW_MAILTO} className="btn-ink px-[18px] py-3 text-[14px]">
+          Get a review
+        </a>
       </nav>
     </header>
   );

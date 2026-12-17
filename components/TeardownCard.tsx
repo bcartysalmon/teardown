@@ -13,23 +13,26 @@ export function TeardownCard({ card }: { card: CardView }) {
       </div>
       <h3 className="m-0 font-display text-[32px] font-bold leading-none tracking-[-0.02em]">{card.job}</h3>
       <p className="m-0 text-[16px] leading-normal">{card.dek}</p>
-      <ScoreStrip
-        scores={card.scores}
-        label={live ? `Stage scores: ${card.scores.join(", ")} out of 5.` : "Illustrative scores."}
-      />
-      <div className="label flex items-center justify-between gap-3 text-[12px] tracking-[0.08em]">
-        <span className="normal-case tracking-normal text-muted">
-          {card.brands ? card.brands.join(" · ") : "[Brands]"} · {dateLabel(card.capturedOn)}
-        </span>
-        <span className="shrink-0 bg-ink px-2 py-[5px] text-ground">
-          <span className="sr-only">Taste: </span>
-          {card.verdict ?? "TBC"}
-        </span>
-      </div>
+      {card.rows.length > 0 && (
+        <div className="flex flex-col gap-2">
+          {card.rows.map((r) => (
+            <div key={r.brand} className="grid grid-cols-[7.5rem_1fr] items-center gap-3">
+              <span className="truncate font-mono text-[12px] text-muted">{r.brand}</span>
+              <ScoreStrip scores={r.scores} label={`${r.brand} stage scores: ${r.scores.join(", ")} out of 5.`} />
+            </div>
+          ))}
+        </div>
+      )}
+      {live && (
+        <div className="label mt-auto flex items-center justify-between gap-3 text-[12px] tracking-[0.08em]">
+          <span className="normal-case tracking-normal text-muted">{dateLabel(card.capturedOn)}</span>
+          <span aria-hidden="true">Read →</span>
+        </div>
+      )}
     </>
   );
 
-  const cls = "flex flex-col gap-[18px] border-[3px] border-ink bg-surface p-7 no-underline";
+  const cls = `flex flex-col gap-[18px] border-[3px] border-ink p-7 no-underline ${live ? "bg-surface" : "border-dashed bg-transparent"}`;
   return live ? (
     <Link href={card.href!} className={`${cls} hover:bg-paper`}>
       {body}
