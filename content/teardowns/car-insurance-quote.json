@@ -445,6 +445,41 @@
       "doneBetterBy": null
     }
   ],
+  "ideal": {
+    "headline": "Find car insurance on the first screen, name your car in your own words, see a price before anyone asks for your number, then choose whether to talk.",
+    "stages": [
+      {
+        "num": 1,
+        "state": "\"Get a car quote\" is on the first screen, with an honest guess at how long it takes.",
+        "closest": null,
+        "tip": "Add \"Car quote, about 3 minutes\" above the fold, and time it so the promise holds."
+      },
+      {
+        "num": 2,
+        "state": "I find my car by rego, or by a name I'd recognise. No model codes, no engine weights.",
+        "closest": "Youi",
+        "tip": "Lead each variant with \"Ascent Sport, 2.0L petrol, auto\" and tuck the codes behind \"More detail\"."
+      },
+      {
+        "num": 3,
+        "state": "Only the questions that change my price come before it, and each one says why it's asked.",
+        "closest": "RACV",
+        "tip": "Put a one-line \"Why we ask\" under gender, home ownership and phone use."
+      },
+      {
+        "num": 4,
+        "state": "Nothing stands between my answers and my price. Email is optional and no phone number is needed.",
+        "closest": "Budget Direct",
+        "tip": "Ask for a mobile only after the price, as \"Want us to call you?\""
+      },
+      {
+        "num": 5,
+        "state": "One clear price, what paying monthly really costs, then the choice to improve it or talk to someone.",
+        "closest": "Budget Direct",
+        "tip": "Show the dollar saving for paying yearly right beside the monthly price."
+      }
+    ]
+  },
   "taste": {
     "brand": "Youi",
     "verdict": "considered",

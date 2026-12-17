@@ -69,6 +69,18 @@ export interface Comparison {
   items: ComparisonItem[];
 }
 
+export interface IdealStage {
+  num: number; // matches the stage number
+  state: string; // what good looks like, in the customer's words
+  closest: string | null; // brand nearest to it today, null if nobody
+  tip: string; // one small change a team could try this sprint
+}
+
+export interface Ideal {
+  headline: string; // the ideal journey in one line
+  stages: IdealStage[]; // one per stage
+}
+
 export interface Teardown {
   slug: string;
   status: "published" | "placeholder" | "coming-soon";
@@ -84,6 +96,7 @@ export interface Teardown {
   topFixes: [Fix, Fix, Fix]; // free
   comparisons: Comparison[];
   opportunities: Fix[]; // ranked
+  ideal: Ideal; // what good looks like
   taste: TasteCritique; // free
   method: string; // one line: device, account type, where we stopped
   access: { journey: Access; opportunities: Access };

@@ -4,9 +4,10 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { JourneyLine } from "@/components/JourneyLine";
 import { BrandStages } from "@/components/BrandStages";
+import { ArticleTabs } from "@/components/ArticleTabs";
 import { ReaderProvider, PanelToggle } from "@/components/ReaderContext";
 import { ReaderLayout } from "@/components/ReaderLayout";
-import { AccessLabel, AtAGlance, ComparisonRow, H2, OpportunitiesTable, TasteCritique, TopFixes, Verdict } from "@/components/ArticleSections";
+import { AccessLabel, AtAGlance, ComparisonRow, H2, IdealJourney, OpportunitiesTable, ReviewCta, TasteCritique, TopFixes, Verdict } from "@/components/ArticleSections";
 import { getPublishedTeardowns, getTeardown } from "@/lib/content";
 import { capturedLabel, channelLabel } from "@/lib/format";
 
@@ -81,31 +82,25 @@ export default async function TeardownPage({ params }: { params: Promise<{ slug:
           <TopFixes fixes={t.topFixes} />
         </section>
 
-        <section aria-labelledby="journey-h" className="flex flex-col gap-5">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 id="journey-h" className={H2}>
-              Stage by stage
-            </h2>
-            <AccessLabel access={t.access.journey} extra="Tap a stage to see its screen" />
+        <ArticleTabs labels={["Stages", "Compare", "Fixes", "Ideal", "Taste"]}>
+          <div className="flex flex-col gap-5">
+            <AccessLabel access={t.access.journey} extra="Pick a brand, then tap a stage to see its screen" />
+            <BrandStages brands={t.brands} />
           </div>
-          <BrandStages brands={t.brands} />
-        </section>
-
-        {t.comparisons.map((c) => (
-          <ComparisonRow key={c.title} c={c} />
-        ))}
-
-        <section aria-labelledby="opps-h" className="flex flex-col gap-5">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 id="opps-h" className={H2}>
-              Key opportunities
-            </h2>
-            <AccessLabel access={t.access.opportunities} />
+          <>
+            {t.comparisons.map((c) => (
+              <ComparisonRow key={c.title} c={c} />
+            ))}
+          </>
+          <div className="flex flex-col gap-5">
+            <AccessLabel access={t.access.opportunities} extra="Ranked by impact" />
+            <OpportunitiesTable fixes={t.opportunities} />
           </div>
-          <OpportunitiesTable fixes={t.opportunities} />
-        </section>
+          <IdealJourney ideal={t.ideal} names={names} />
+          <TasteCritique taste={t.taste} />
+        </ArticleTabs>
 
-        <TasteCritique taste={t.taste} />
+        <ReviewCta job={t.job} />
 
         <p className="m-0 font-mono text-[13px] leading-relaxed text-muted">Method: {t.method}</p>
 

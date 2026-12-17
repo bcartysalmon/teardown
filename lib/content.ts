@@ -68,6 +68,11 @@ const comparison = z.object({
   items: z.array(z.object({ brand: z.string().min(1), src: z.string().min(1), alt: z.string().min(1), caption: z.string().min(1) }).strict()).min(2),
 }).strict();
 
+const ideal = z.object({
+  headline: z.string().min(1),
+  stages: z.array(z.object({ num: z.number().int().min(1).max(7), state: z.string().min(1), closest: z.string().nullable(), tip: z.string().min(1) }).strict()),
+}).strict();
+
 const teardownSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   status: z.enum(["published", "placeholder", "coming-soon"]),
@@ -83,6 +88,7 @@ const teardownSchema = z.object({
   topFixes: z.tuple([fix, fix, fix]),
   comparisons: z.array(comparison),
   opportunities: z.array(fix),
+  ideal,
   taste,
   method: z.string().min(1),
   access: z.object({ journey: access, opportunities: access }).strict(),
@@ -100,6 +106,11 @@ const teardownSchema = z.object({
   const stageCount = first.stages.length;
   [...t.topFixes, ...t.opportunities].forEach((f) => {
     if (f.stage > stageCount) ctx.addIssue({ code: "custom", path: ["topFixes"], message: `fix "${f.title}" points at missing stage ${f.stage}` });
+  });
+  if (t.ideal.stages.length !== stageCount) ctx.addIssue({ code: "custom", path: ["ideal", "stages"], message: `needs one ideal state per stage (${stageCount})` });
+  t.ideal.stages.forEach((st, i) => {
+    if (st.num !== i + 1) ctx.addIssue({ code: "custom", path: ["ideal", "stages", i, "num"], message: `expected stage ${i + 1}` });
+    if (st.closest && !names.includes(st.closest)) ctx.addIssue({ code: "custom", path: ["ideal", "stages", i, "closest"], message: `unknown brand "${st.closest}"` });
   });
   if (!names.includes(t.taste.brand)) ctx.addIssue({ code: "custom", path: ["taste", "brand"], message: `unknown brand "${t.taste.brand}"` });
   t.comparisons.forEach((c, ci) => c.items.forEach((it, ii) => {
